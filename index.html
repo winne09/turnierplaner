@@ -398,7 +398,7 @@ if (typeof document !== 'undefined') (() => {
       <div class="box" id="sum" aria-live="polite"></div>
       <button class="big acc" id="go" data-act="go">${L0 ? 'Übernehmen' : 'Spielplan erstellen'}</button>
       <p style="text-align:center">${L0 ? '<button class="danger" data-act="new">Neues Turnier</button>' : ''}</p>
-      <footer>Alles bleibt auf diesem Gerät. Läuft auch ohne Internet.<br>v1.2</footer>`;
+      <footer>Alles bleibt auf diesem Gerät. Läuft auch ohne Internet.<br>v1.3</footer>`;
     renderSum();
   }
   function groupSizes(c) { const lo = Math.floor(c.n / c.G), hi = Math.ceil(c.n / c.G); return lo === hi ? `je ${lo} Teams` : `mit ${lo} oder ${hi} Teams`; }
@@ -534,7 +534,7 @@ if (typeof document !== 'undefined') (() => {
     [311, 370, 466].forEach(f => { const o = actx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + 1.85); });
   }
   async function awake(on) { try { if (on && !wl && navigator.wakeLock) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } else if (!on && wl && !beam) wl.release(); } catch (e) {} }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.live && view === 'live') { if (phase() === 'run' || beam) awake(true); tick(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && S.live && view === 'live') { if (phase() === 'run' || beam) awake(true); if (actx) audio(); tick(); } }); // iPad hält den Ton im Hintergrund an
   setInterval(tick, 200);
 
   function shiftTime(d) {
@@ -698,7 +698,7 @@ if (typeof document !== 'undefined') (() => {
   };
   const LIM = { n:[3, 24], G:[2, 8], F:[1, 6], dur:[1, 60], gap:[0, 30], kop:[0, 60] };
   document.addEventListener('click', e => {
-    if (!actx && S.live && phase() === 'run') audio(); // nach Neuladen: Ton geht erst nach einem Tippen
+    if (S.live && phase() === 'run' && (!actx || actx.state !== 'running')) audio(); // nach Neuladen oder Sperren: Ton geht erst nach einem Tippen
     const b = e.target.closest('button'); if (!b) { if (e.target === $('ov')) close(); return; }
     const d = b.dataset, c = S.cfg;
     if (d.act) return ACT[d.act](b);
