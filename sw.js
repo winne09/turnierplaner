@@ -2,7 +2,7 @@
 // Legt nur die App-Dateien auf dem Gerät ab. Turniere liegen im
 // Browser-Speicher des Geräts und werden nie übertragen.
 // Bei jeder Änderung an der App: CACHE-Version erhöhen.
-const CACHE = 'turnier-v1.2';
+const CACHE = 'turnier-v1.3';
 const FILES = [
   './',
   './index.html',
